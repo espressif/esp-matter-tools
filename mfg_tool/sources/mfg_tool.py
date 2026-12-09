@@ -702,7 +702,7 @@ def add_optional_KVs(args):
 
     # Add rainmaker info
     if args.mqtt_host is not None:
-        chip_nvs_map_append('rmaker_creds', 'mqtt_host', 'data', 'string', args.mqtt_host)
+        chip_nvs_map_append('rmaker_creds', 'mqtt_host', 'data', 'hex2bin', args.mqtt_host.encode('utf-8').hex())
 
     # Add the Keys in csv files
     if args.csv is not None:

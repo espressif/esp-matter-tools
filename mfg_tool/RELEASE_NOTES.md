@@ -1,3 +1,7 @@
+# [1.0.30] - (9-December-2026)
+
+* Store `--mqtt-host` as an NVS blob so RainMaker firmware can read it from the factory partition.
+
 # [1.0.29] - (22-October-2026)
 
 * `--mfg-date` accepts two formats: `YYYY-MM-DD` and `YYYYMMDD`, for compatibility with older esp-matter SDKs.

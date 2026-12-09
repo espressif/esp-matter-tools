@@ -443,10 +443,16 @@ def _validate_supported_modes(cmd_args, partition_data):
 
 def validate_rmaker_creds(cmd_args: dict, partition_bin_path: str):
     """Validate rmaker_creds namespace fields from CLI args."""
-    if cmd_args.get("mqtt-host") is None:
+    mqtt_host = cmd_args.get("mqtt-host")
+    if mqtt_host is None:
         return
     rmaker_data = parse_partition_bin(partition_bin_path, namespace="rmaker_creds")
-    _validate_string_arg(cmd_args, rmaker_data, "mqtt-host", pk="mqtt_host")
+    expected = mqtt_host.encode("utf-8")
+    actual = rmaker_data.get("mqtt_host")
+    assert actual == expected, (
+        f"mqtt_host: expected NVS blob {expected!r}, got {actual!r}"
+    )
+    logger.info("  mqtt_host blob matches %r", mqtt_host)
 
 
 def validate_single_partition(cmd_args: dict, partition_data: dict):
